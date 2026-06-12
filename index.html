@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internet Safety & Etiquette Detective</title>
+  <!-- Google Fonts: Fredoka for a friendly, premium rounded style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Floating Background Decorative Bubbles -->
+  <div class="bubble bubble-1"></div>
+  <div class="bubble bubble-2"></div>
+  <div class="bubble bubble-3"></div>
+
+  <main class="container">
+    <header class="app-header">
+      <div class="badge">🎒 School Activity</div>
+      <h1 class="main-title">Be an Internet Detective! 🕵️‍♂️✨</h1>
+      <p class="subtitle">Drag the rules from the bottom and drop them into the correct columns at the top!</p>
+      
+      <!-- Progress and Score Bar -->
+      <div class="score-container">
+        <div class="score-text">Rules Sorted: <span id="score">0</span> of <span id="total-rules">8</span></div>
+        <div class="progress-bar-outer">
+          <div class="progress-bar-inner" id="progress-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. The Drop Zones (Top Section) -->
+    <section class="drop-zones-container">
+      <div class="drop-zone-wrapper" data-category="safe">
+        <div class="column-header header-safe">Safe 🛡️</div>
+        <div class="drop-zone" id="zone-safe" data-category="safe">
+          <div class="drop-zone-placeholder">Drop Safe Rules Here</div>
+        </div>
+      </div>
+
+      <div class="drop-zone-wrapper" data-category="unsafe">
+        <div class="column-header header-unsafe">Unsafe ⚠️</div>
+        <div class="drop-zone" id="zone-unsafe" data-category="unsafe">
+          <div class="drop-zone-placeholder">Drop Unsafe Rules Here</div>
+        </div>
+      </div>
+
+      <div class="drop-zone-wrapper" data-category="respectful">
+        <div class="column-header header-respectful">Respectful 💕</div>
+        <div class="drop-zone" id="zone-respectful" data-category="respectful">
+          <div class="drop-zone-placeholder">Drop Respectful Rules Here</div>
+        </div>
+      </div>
+
+      <div class="drop-zone-wrapper" data-category="disrespectful">
+        <div class="column-header header-disrespectful">Disrespectful 👎</div>
+        <div class="drop-zone" id="zone-disrespectful" data-category="disrespectful">
+          <div class="drop-zone-placeholder">Drop Disrespectful Rules Here</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. The Draggable Items (Bottom Section) -->
+    <section class="starting-area-container">
+      <h3 class="section-title">Drag these strips:</h3>
+      <div class="draggable-pool" id="items-pool">
+        <!-- Cards will be dynamically shuffled and injected via JS for accessibility and layout stability, 
+             but we write them as placeholders/fallback here. -->
+        <div class="drag-card" draggable="true" id="card-1" data-correct="safe">
+          Always ask an adult before clicking links.
+        </div>
+        <div class="drag-card" draggable="true" id="card-2" data-correct="unsafe">
+          Share passwords with everyone.
+        </div>
+        <div class="drag-card" draggable="true" id="card-3" data-correct="unsafe">
+          Share your full name, address, and other personal details with strangers.
+        </div>
+        <div class="drag-card" draggable="true" id="card-4" data-correct="respectful">
+          Use kind words in comments.
+        </div>
+        <div class="drag-card" draggable="true" id="card-5" data-correct="disrespectful">
+          Share someone's pictures and videos without their permission.
+        </div>
+        <div class="drag-card" draggable="true" id="card-6" data-correct="respectful">
+          Be polite to others online.
+        </div>
+        <div class="drag-card" draggable="true" id="card-7" data-correct="disrespectful">
+          Log into someone else's account.
+        </div>
+        <div class="drag-card" draggable="true" id="card-8" data-correct="safe">
+          Only visit websites and games that are safe and made for kids.
+        </div>
+      </div>
+    </section>
+
+    <!-- Reset / Control Bar -->
+    <footer class="app-footer">
+      <button class="btn-control btn-secondary" id="btn-reset">🔄 Reset Board</button>
+      <button class="btn-control btn-secondary" id="btn-sound-toggle">🔊 Sound On</button>
+    </footer>
+  </main>
+
+  <!-- Celebration Modal -->
+  <div class="modal-overlay" id="victory-modal">
+    <div class="modal-card">
+      <div class="modal-confetti-anchor"></div>
+      <div class="modal-emoji">🏆🕵️‍♂️🎉</div>
+      <h2 class="modal-title">Awesome Job, Internet Detective!</h2>
+      <p class="modal-desc">You sorted all safety and etiquette rules correctly! You are ready to surf the web safely and politely!</p>
+      <button class="btn-control btn-primary" id="btn-restart">Play Again 🚀</button>
+    </div>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas class="confetti-canvas" id="confetti"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>

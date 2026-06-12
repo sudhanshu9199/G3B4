@@ -1,0 +1,495 @@
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  font-family: 'Fredoka', sans-serif;
+  background-color: #f0fdfa; /* Soft minty pastel background */
+  color: #1e293b;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Background elements for playful vibe */
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(140, 214, 225, 0.4) 0%, rgba(255, 255, 255, 0) 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+.bubble-1 { width: 300px; height: 300px; top: -50px; left: -100px; }
+.bubble-2 { width: 400px; height: 400px; bottom: -100px; right: -100px; }
+.bubble-3 { width: 250px; height: 250px; top: 40%; left: 80%; }
+
+/* Main Container */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border: 3.5px solid #1e293b;
+  border-radius: 24px;
+  box-shadow: 8px 8px 0px #1e293b;
+  padding: 2.5rem;
+  margin: 0 auto;
+}
+
+/* Header Section */
+.app-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #fcd34d;
+  color: #1e293b;
+  border: 2px solid #1e293b;
+  padding: 0.3rem 1rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+  box-shadow: 2px 2px 0px #1e293b;
+}
+
+.main-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #0f172a;
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.05);
+}
+
+.subtitle {
+  font-size: 1.15rem;
+  color: #475569;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+/* Score and Progress Bar */
+.score-container {
+  max-width: 450px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 2.5px solid #1e293b;
+  padding: 1rem;
+  border-radius: 16px;
+  box-shadow: 4px 4px 0px #1e293b;
+}
+
+.score-text {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.progress-bar-outer {
+  width: 100%;
+  height: 20px;
+  background-color: #e2e8f0;
+  border: 2px solid #1e293b;
+  border-radius: 9999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-inner {
+  height: 100%;
+  background: linear-gradient(90deg, #4ade80 0%, #2dd4bf 100%);
+  border-radius: 9999px;
+  transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 1. Drop Zones Layout (Top Section) */
+.drop-zones-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.drop-zone-wrapper {
+  background: #ffffff;
+  border: 3px solid #1e293b;
+  border-radius: 16px;
+  box-shadow: 6px 6px 0px #1e293b;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.drop-zone-wrapper:hover {
+  transform: translateY(-2px);
+}
+
+/* Column Headers matching the light teal background in original image */
+.column-header {
+  padding: 0.9rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+  border-bottom: 3px solid #1e293b;
+  color: #1e293b;
+  user-select: none;
+}
+
+/* Custom coloring based on category to make it visual and clear for Kids */
+.header-safe {
+  background-color: #8cd6e1; /* Teal matching first image */
+}
+
+.header-unsafe {
+  background-color: #fca5a5; /* Soft coral red */
+}
+
+.header-respectful {
+  background-color: #c084fc; /* Soft purple */
+}
+
+.header-disrespectful {
+  background-color: #fed7aa; /* Soft orange/amber */
+}
+
+/* The actual drop target area */
+.drop-zone {
+  min-height: 280px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  background-color: #fafbfd;
+  flex-grow: 1;
+  transition: background-color 0.2s, border-color 0.2s;
+  position: relative;
+}
+
+/* Drag hover indicators */
+.drop-zone.drag-over {
+  background-color: #f1f5f9;
+  outline: 3px dashed #1e293b;
+  outline-offset: -8px;
+}
+
+.drop-zone-placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #94a3b8;
+  font-weight: 500;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.2s;
+}
+
+.drop-zone.has-items .drop-zone-placeholder {
+  opacity: 0;
+}
+
+/* 2. Draggable Items Area (Bottom Section) */
+.starting-area-container {
+  background: #f8fafc;
+  border: 3px solid #1e293b;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 4px 4px 0px #1e293b;
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.draggable-pool {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  min-height: 120px;
+}
+
+/* Draggable Card Strips matching second image style (white box, black outline) */
+.drag-card {
+  background-color: #ffffff;
+  border: 2.5px solid #1e293b;
+  border-radius: 8px;
+  padding: 0.9rem 1.2rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1e293b;
+  cursor: grab;
+  user-select: none;
+  box-shadow: 4px 4px 0px #1e293b;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s, border-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.4;
+  position: relative;
+  touch-action: none; /* Prevents scrolling when dragging on touch screens */
+}
+
+.drag-card:active {
+  cursor: grabbing;
+}
+
+.drag-card:hover:not(.locked) {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 6px 6px 0px #1e293b;
+  background-color: #faf5ff; /* Light purple tint on hover */
+}
+
+/* Dragging state */
+.drag-card.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+  box-shadow: 2px 2px 0px #1e293b;
+}
+
+/* Locked state (successfully placed) */
+.drag-card.locked {
+  background-color: #d1fae5 !important; /* Soft green */
+  border-color: #059669 !important;
+  color: #065f46 !important;
+  box-shadow: 2px 2px 0px #059669 !important;
+  cursor: default;
+  pointer-events: none;
+  animation: pop-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.drag-card.locked::after {
+  content: "  ✅";
+  font-size: 1.1rem;
+}
+
+/* Wrong placement bounce-back animation */
+.drag-card.wrong {
+  animation: shake 0.4s ease-in-out;
+  border-color: #dc2626 !important;
+  background-color: #fee2e2 !important;
+  box-shadow: 4px 4px 0px #dc2626 !important;
+}
+
+/* Highlighted state (for keyboard/click selection fallback) */
+.drag-card.selected {
+  outline: 4px solid #3b82f6;
+  outline-offset: 2px;
+  background-color: #eff6ff;
+}
+
+/* Bottom Controls */
+.app-footer {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+/* Premium Neobrutalist buttons */
+.btn-control {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 0.8rem 1.8rem;
+  border: 3px solid #1e293b;
+  border-radius: 12px;
+  cursor: pointer;
+  background-color: #ffffff;
+  color: #1e293b;
+  box-shadow: 4px 4px 0px #1e293b;
+  transition: transform 0.1s, box-shadow 0.1s;
+  user-select: none;
+}
+
+.btn-control:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0px #1e293b;
+}
+
+.btn-control:active {
+  transform: translateY(2px);
+  box-shadow: 2px 2px 0px #1e293b;
+}
+
+.btn-primary {
+  background-color: #4ade80; /* Bright Green */
+}
+
+.btn-secondary {
+  background-color: #e2e8f0;
+}
+
+/* Celebration Screen overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  background: #ffffff;
+  border: 4px solid #1e293b;
+  border-radius: 24px;
+  box-shadow: 10px 10px 0px #1e293b;
+  padding: 3rem 2rem;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  transform: scale(0.8) translateY(20px);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-overlay.active .modal-card {
+  transform: scale(1) translateY(0);
+}
+
+.modal-emoji {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #0f172a;
+}
+
+.modal-desc {
+  font-size: 1.15rem;
+  color: #475569;
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+
+/* Confetti canvas */
+.confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+  display: none;
+}
+
+.confetti-canvas.active {
+  display: block;
+}
+
+/* Animations */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Responsiveness & Large Screen Optimizations */
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1350px;
+    padding: 3.5rem;
+  }
+  .drop-zones-container {
+    gap: 2rem;
+  }
+  .drop-zone {
+    min-height: 320px;
+  }
+}
+
+/* Responsive Grid Adjustments (Medium Screens / Tablets) */
+@media (max-width: 1024px) {
+  .drop-zones-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
+  .draggable-pool {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Responsive Grid Adjustments (Mobile Screens) */
+@media (max-width: 640px) {
+  body {
+    padding: 1rem 0.5rem;
+  }
+  .container {
+    padding: 1.2rem;
+    border-radius: 16px;
+    box-shadow: 4px 4px 0px #1e293b;
+  }
+  .main-title {
+    font-size: 1.8rem;
+  }
+  .subtitle {
+    font-size: 1rem;
+  }
+  .drop-zones-container {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .drop-zone {
+    min-height: 200px;
+  }
+  .draggable-pool {
+    grid-template-columns: 1fr;
+  }
+  .drag-card {
+    font-size: 0.95rem;
+    padding: 0.8rem 1rem;
+  }
+  .btn-control {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.95rem;
+  }
+}
